@@ -1,73 +1,24 @@
-# Pratik Portfolio (Spring Boot + MongoDB)
+# Pratik Portfolio
 
-This repository contains a backend portfolio application built with **Java 17**, **Spring Boot**, and **MongoDB**.
+A responsive personal portfolio website served by Spring Boot. The app uses in-memory sample profile data and does not require a database, Docker, or Kubernetes.
 
-## Features
-- REST API to fetch and create portfolio entries.
-- Preloaded portfolio data (skills, education, projects, certifications).
-- MongoDB persistence using Spring Data MongoDB.
-- Dockerized setup for running app + database using Docker Compose.
+## Run locally
 
-## Tech Stack
-- Java 17
-- Spring Boot 3
-- MongoDB
-- Maven
-- Docker / Docker Compose
+Requirements: Java 17 and Maven.
 
-## API Endpoints
-- `GET /api/portfolio` → Fetch portfolio content
-- `POST /api/portfolio` → Add/update a portfolio entry
+From this directory, run:
 
-## Run Locally (without Docker)
-### 1) Start MongoDB
-Make sure MongoDB is running locally on:
-`mongodb://localhost:27017/pratik_portfolio`
-
-Or set custom connection:
-```bash
-export MONGODB_URI="mongodb://<host>:<port>/<db>"
-```
-
-### 2) Build and run
 ```bash
 mvn spring-boot:run
 ```
 
-### 3) Test API
-```bash
-curl http://localhost:8080/api/portfolio
-```
+Open [http://localhost:8080](http://localhost:8080) to view the portfolio. The sample portfolio API is available at [http://localhost:8080/api/portfolio](http://localhost:8080/api/portfolio).
 
-## Run with Docker Compose
-### 1) Build and start containers
-```bash
-docker compose up --build
-```
+Set `PORT` to choose a different port. Edit `src/main/resources/static/profile-config.js` to update the displayed headline, work history, role details, technology tags, skills, certifications, links, and UPI ID. The page includes a dark/light theme toggle, a resume download, a hire section, and a UPI coffee contribution option. The QR code is generated from the configured UPI ID; the website does not receive payment status. Bajaj Finserv technology tags remain blank until confirmed. The API profile data is held in memory in `PortfolioService`.
 
-### 2) Verify API
-```bash
-curl http://localhost:8080/api/portfolio
-```
+## Project structure
 
-### 3) Stop containers
-```bash
-docker compose down
-```
-
-To remove database volume too:
-```bash
-docker compose down -v
-```
-
-## Docker Files
-- `Dockerfile` – Multi-stage build for Spring Boot jar image.
-- `docker-compose.yml` – Runs app + MongoDB together.
-- `.dockerignore` – Keeps Docker build context small.
-
-## Project Structure
-- `src/main/java/com/pratik/portfolio/controller` – REST Controller
-- `src/main/java/com/pratik/portfolio/service` – Business service
-- `src/main/java/com/pratik/portfolio/repository` – Mongo repository
-- `src/main/java/com/pratik/portfolio/config` – Seed data loader
-- `src/main/java/com/pratik/portfolio/model` – Domain models
+- `src/main/resources/static` — portfolio page, styling, and small navigation script
+- `src/main/java/com/pratik/portfolio/controller` — portfolio API endpoint
+- `src/main/java/com/pratik/portfolio/service` — in-memory profile content
+- `src/main/java/com/pratik/portfolio/model` — profile data models
